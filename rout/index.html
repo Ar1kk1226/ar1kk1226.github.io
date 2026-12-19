@@ -1,0 +1,287 @@
+---
+layout: post
+title: Night Rout
+date: 2026-12-19
+permalink: /blog/rout/
+---
+
+<style>
+  /* 撑满内容区，覆盖主题的宽度限制 */
+  main, .page-content, .wrapper, .container {
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+</style>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>夜路 Night Route – late-night safety navigation</title>
+<meta name="claude:search" content="Night Route is a bilingual English and Chinese prototype for late-night commuters in Sunset Park, Brooklyn. Pick a start and end, drag the hour slider, and compare the fastest walking route with a better-lit, busier one on a glowing schematic map. It also has a walk-together message maker and a printable emergency phrase card. All street scores are sample data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&amp;display=swap">
+<style>
+:root{--bg:#F6F7FA;--panel:#fff;--ink:#12151C;--mute:#566074;--line:#DFE3EA;--lamp:#D99A00;--safe:#0B8F7F;--fast:#D2452F;--street:#E3E8F1;--acc:#E9E4FF;--acc2:#6B4FE0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1116;--panel:#161B23;--ink:#F1F3F8;--mute:#A3ABBA;--line:#242B37;--lamp:#FFD166;--safe:#3DD6C0;--fast:#FF8A73;--street:#232B3A;--acc:#2A2255;--acc2:#8B6CF6}}
+:root[data-theme="dark"]{--bg:#0E1116;--panel:#161B23;--ink:#F1F3F8;--mute:#A3ABBA;--line:#242B37;--lamp:#FFD166;--safe:#3DD6C0;--fast:#FF8A73;--street:#232B3A;--acc:#2A2255;--acc2:#8B6CF6}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 "Figtree","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar div{max-width:1120px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:1.25rem;font-weight:500}.brand b{font-weight:800}
+button,select,input{font:inherit;color:inherit}
+button{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.4rem 1.2rem;min-height:44px;cursor:pointer}
+#lb{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.page{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;gap:48px}
+@media(min-width:1000px){.page{grid-template-columns:minmax(0,1fr) 270px}}
+main{max-width:760px;min-width:0;padding:56px 0 72px}
+h1{font-size:clamp(2.2rem,5.5vw,3.1rem);line-height:1.12;letter-spacing:-.02em;font-weight:800;margin:0 0 20px}
+h2{font-size:1.7rem;line-height:1.25;letter-spacing:-.01em;font-weight:700;margin:0 0 20px}
+h3{font-size:1rem;margin:0}
+p{margin:0 0 16px}
+.lede{font-size:1.2rem}
+.note{color:var(--mute);font-size:.95rem}
+section{margin-top:72px}
+.ctl{display:grid;gap:0 20px}
+@media(min-width:600px){.ctl{grid-template-columns:1fr 1fr}}
+label{display:block;margin-bottom:16px;font-size:.9rem;color:var(--mute)}
+label b{float:right;color:var(--ink)}
+select{display:block;width:100%;margin-top:6px;padding:.55rem .75rem;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+input[type=range]{width:100%;margin-top:10px;accent-color:var(--acc2)}
+.mapw{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0 28px}
+svg{display:block;width:100%;height:auto}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.85rem;color:var(--mute);padding:8px 6px 2px}
+.legend i{display:inline-block;width:22px;border-top:4px solid;vertical-align:middle;margin-right:6px}
+#res{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rt{border-top:4px solid;padding-top:10px}
+.rt.safe{border-color:var(--safe)}.rt.fast{border-color:var(--fast)}
+.rt .big{font-size:1.6rem;font-weight:700;line-height:1.3;margin:.2rem 0 .4rem}
+.rt p{margin:0;font-size:.95rem;color:var(--mute);line-height:1.6}
+.spot{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.spot b{flex:0 0 11em}
+@media(max-width:560px){.spot{display:block}}
+textarea{width:100%;min-height:230px;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);line-height:1.65;resize:vertical;font-size:1rem}
+.btnrow{margin-top:12px}
+#card{background:#fff;color:#111;border-radius:20px;padding:clamp(22px,5vw,40px);--ink:#111;--mute:#4A5160;--line:#D9DDE5}
+#card h2{font-size:clamp(1.8rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.02em}
+.phr div{padding:14px 0;border-top:1px solid var(--line)}
+.phr .z{font-size:1.5rem;font-weight:700;line-height:1.4}
+.phr .e{font-size:1.05rem;color:var(--mute)}
+.nums{margin:18px 0 0;font-size:.95rem}
+.fill{margin-top:26px;padding-top:22px;border-top:1px solid var(--mute);font-size:.95rem;color:var(--mute)}
+.m{padding-left:2.2rem}.m li{margin-bottom:20px;padding-left:6px}.m li::marker{color:var(--mute);font-weight:700;font-size:1.3em}
+footer{margin-top:72px;font-size:.9rem;color:var(--mute)}
+aside{display:none}
+@media(min-width:1000px){aside{display:block}}
+.side{position:sticky;top:calc(64px + env(safe-area-inset-top,0px) + 40px);padding-left:28px}
+.prog{position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+.prog i{display:block;width:100%;height:0;background:var(--acc2)}
+.th{font-weight:800;font-size:1.05rem;margin:0 0 14px 12px}
+#toc a{display:block;padding:10px 12px;border-radius:12px;color:var(--mute);text-decoration:none;font-size:.95rem;line-height:1.45;margin-bottom:6px}
+#toc a:hover{color:var(--ink)}
+#toc a.on{background:var(--acc);color:var(--ink);font-weight:700}
+@media print{
+ :root{--bg:#fff}body::before{display:none}
+ .bar,aside,footer,main>*:not(#card){display:none}
+ .page,main{display:block;padding:0;max-width:none}#card{margin:0;border-radius:0}.btnrow{display:none}
+}
+</style>
+</head>
+<body>
+<nav class="bar"><div><span class="brand"><b>夜路</b> Night Route</span><button id="lb" aria-label="Switch language / 切换语言"></button></div></nav>
+<div class="page">
+<main>
+ <h1 data-i18n="h1"></h1>
+ <p class="lede" data-i18n="sub"></p>
+ 
+
+ <section id="plan">
+  <h2 data-i18n="planH"></h2>
+  <div class="ctl">
+   <label><span data-i18n="from"></span><select id="f"></select></label>
+   <label><span data-i18n="to"></span><select id="t"></select></label>
+   <label><span data-i18n="time"></span><b id="tv"></b><input type="range" id="h" min="21" max="29" step="1"></label>
+   <label><span data-i18n="caution"></span><b id="cv"></b><input type="range" id="b" min="0" max="4" step="0.5"></label>
+  </div>
+  <div class="mapw">
+   <svg id="map" viewBox="0 0 520 392" role="img" aria-label="Schematic map of the Sunset Park pilot area"></svg>
+   <div class="legend" id="lg"></div>
+  </div>
+  <div id="res" aria-live="polite"></div>
+ </section>
+
+ <section id="spots"><h2 data-i18n="spotsH"></h2><div id="sp"></div></section>
+
+ <section id="buddy">
+  <h2 data-i18n="buddyH"></h2>
+  <textarea id="msg" aria-label="Message"></textarea>
+  <div class="btnrow"><button id="cp"></button></div>
+  
+ </section>
+
+ <section id="card">
+  <h2 data-i18n="cardH"></h2>
+  <div class="phr" id="ph"></div>
+  <p class="nums" data-i18n="nums"></p>
+  
+  
+ </section>
+
+ 
+ <footer data-i18n="foot"></footer>
+</main>
+<aside><div class="side"><div class="prog"><i id="pg"></i></div><p class="th" data-i18n="toc"></p><nav id="toc"></nav></div></aside>
+</div>
+<script>
+var S={en:{
+sub:"Maps find the fastest way home. Night Route also asks which streets are lit, busy, and close to help after 9 PM.",
+banner:"Prototype with sample data. Street scores and help spots are illustrative, not real. Do not rely on them for real trips until they are checked against live sources.",
+from:"Starting point",to:"Destination",time:"Leaving at",caution:"Faster ↔ more cautious",
+fast:"Fastest route",safe:"Safer route",same:"The fastest route is also the safer one at this hour.",pick:"Choose two different places.",
+min:"min",avg:"Average street score",weak:"Weakest stretch",nohelp:"Walking with no help spot nearby",
+l1:"Brighter street = higher score",l2:"Safer route",l3:"Fastest route",
+spotsH:"Places to go for help along the safer route",nospots:"No listed help spots on this route. Consider a longer route that passes one.",
+sB:"Station booth (staffed hours vary)",sS:"24-hour shop or restaurant",
+buddyH:"Find someone to walk with",buddyP:"Copy this into a WeChat, WhatsApp, or restaurant-staff group chat. Nothing is sent from this page and your location is never collected.",
+copy:"Copy message",copied:"Copied",
+cardH:"Emergency phrase card",cardP:"Show a phrase to a stranger or station agent. To save a printable PDF, use Export → PDF on this page: it prints only this card.",
+nums:"911: police, fire, ambulance (emergencies). 311: non-emergencies, including reporting a broken street light.",
+fill:"Emergency contact / 紧急联系人: ______________________",
+mH:"How it works, and what is still missing",
+foot:"Night Route is an open prototype and does not replace 911. A score describes a street, not a person’s risk, and no route is guaranteed safe.",
+msgA:function(f,t,h,m,c){return "I’m leaving "+f+" at "+h+" and walking to "+t+" (about "+m+" min). Is anyone going the same way? If you haven’t heard from me by "+c+", please call me."},
+m:[
+"Each street segment gets a 0–100 score from three things: lighting, how busy it is at that hour (shops and restaurants stay busy later than residential blocks), and nearby help such as a staffed booth or a 24-hour shop.",
+"The slider sets how many extra minutes you will walk for a better score. At 0 you get the fastest route.",
+"Replace the sample numbers with real data: NYC Open Data 311 street-light complaints, NYPD complaint data (it under-reports, so treat it as one signal), MTA station and booth information, and 24-hour businesses that agree to be listed. Walk each street at night to verify.",
+"Privacy by design: no accounts, no location tracking, no server. Everything on this page runs in your browser.",
+"To prototype in Chengdu, swap the nodes, street data, and emergency numbers (110 police, 120 ambulance). The scoring stays the same.",
+"Next steps: Traditional Chinese, Cantonese, and Fuzhounese text; a shared board where restaurant owners confirm which shops stay open late; a short English advocacy brief comparing stations by booth coverage and lighting complaints."],
+ph:[["I need help. Please call 911.","我需要帮助，请帮我打911。"],["Someone is following me. Please stay with me.","有人在跟踪我，请陪着我。"],["I was attacked. I need an ambulance.","我被袭击了，需要救护车。"],["Please tell the station agent I need help.","请告诉站务员我需要帮助。"],["I don’t speak much English. Please find someone who speaks Chinese.","我英语不太好，请帮我找会说中文的人。"]]
+},zh:{
+sub:"普通地图只告诉你最快怎么走。夜路还会告诉你：晚上9点以后，哪些路更亮、人更多、离求助点更近。",
+banner:"原型演示：路段评分和求助点均为示意数据，并非真实情况。在与实时数据核对之前，请勿用于实际出行。",
+from:"出发地",to:"目的地",time:"出发时间",caution:"更快 ↔ 更谨慎",
+fast:"最快路线",safe:"更安全路线",same:"这个时间，最快路线同时也是更安全的路线。",pick:"请选择两个不同的地点。",
+min:"分钟",avg:"路段平均评分",weak:"最薄弱的路段",nohelp:"附近没有求助点的步行时间",
+l1:"路越亮，评分越高",l2:"更安全路线",l3:"最快路线",
+spotsH:"更安全路线沿途可求助的地方",nospots:"这条路线上没有已登记的求助点，可以考虑绕一点路经过一个。",
+sB:"站台岗亭（值守时间不一）",sS:"24小时营业的店铺或餐馆",
+buddyH:"找人同行",buddyP:"复制后发到微信、WhatsApp 或餐馆员工群。本页面不会发送任何内容，也不会收集你的位置。",
+copy:"复制消息",copied:"已复制",
+cardH:"应急短语卡",cardP:"遇到困难时，把短语出示给路人或站务员看。需要打印时，用本页的“导出 → PDF”，只会打印这张卡。",
+nums:"911：警察、消防、救护车（紧急情况）。311：非紧急事务，包括报告路灯不亮。",
+fill:"紧急联系人 / Emergency contact: ______________________",
+mH:"原理，以及还缺什么",
+foot:"夜路是开放的原型，不能代替911。评分描述的是街道，不是某个人面临的风险，没有任何路线可以保证安全。",
+msgA:function(f,t,h,m,c){return "我"+h+"从【"+f+"】出发，步行去【"+t+"】，大约"+m+"分钟。有人同路吗？如果"+c+"之前我没有报平安，请给我打电话。"},
+m:[
+"每个路段按三项给出0–100分：照明、那个时间段的人流（商铺和餐馆比住宅街区营业得更晚），以及附近的求助点，例如有人值守的岗亭或24小时营业的店。",
+"滑块决定你愿意为更好的评分多走几分钟。拨到0就是最快路线。",
+"请把示意数字换成真实数据：纽约开放数据中的311路灯投诉、NYPD投诉数据（存在漏报，只能作为参考信号）、MTA车站和岗亭信息，以及同意登记的24小时营业商家。上线前要在夜里实地走一遍。",
+"隐私优先：没有账号，不追踪位置，没有服务器。本页的一切都在你的浏览器里运行。",
+"想在成都做原型，只需替换节点、街道数据和应急电话（110报警、120急救），评分方法不变。",
+"下一步：繁体中文、粤语和福州话版本；让餐馆老板确认哪些店营业到深夜的共享列表；一份英文倡议简报，对比各车站的岗亭覆盖和照明投诉。"],
+ph:[["I need help. Please call 911.","我需要帮助，请帮我打911。"],["Someone is following me. Please stay with me.","有人在跟踪我，请陪着我。"],["I was attacked. I need an ambulance.","我被袭击了，需要救护车。"],["Please tell the station agent I need help.","请告诉站务员我需要帮助。"],["I don’t speak much English. Please find someone who speaks Chinese.","我英语不太好，请帮我找会说中文的人。"]]
+}};
+var N=[
+["a",90,50,"36 St station (D/N/R)","36街站 (D/N/R)","BS"],["e",240,50,"5th Ave & 36 St","第五大道与36街",""],["i",420,50,"8th Ave & 36 St","第八大道与36街",""],
+["c",90,150,"4th Ave & 45 St","第四大道与45街",""],["f",240,150,"5th Ave & 45 St","第五大道与45街",""],["j",420,150,"8th Ave & 45 St","第八大道与45街","S"],
+["d",90,250,"4th Ave & 53 St","第四大道与53街",""],["g",240,250,"5th Ave & 53 St","第五大道与53街",""],["k",420,250,"8th Ave & 53 St","第八大道与53街","S"],
+["b",90,345,"59 St station (N/R)","59街站 (N/R)","B"],["h",240,345,"5th Ave & 59 St","第五大道与59街","S"],["l",420,345,"8 Av station (N)","8大道站 (N)","B"]
+].map(function(r){return{id:r[0],x:r[1],y:r[2],en:r[3],zh:r[4],sp:r[5]}});
+var NM={};N.forEach(function(n){NM[n.id]=n});
+var ST={s36:["36 St","36街"],s45:["45 St","45街"],s53:["53 St","53街"],s59:["59 St","59街"],a4:["4th Ave","第四大道"],a5:["5th Ave","第五大道"],a8:["8th Ave","第八大道"]};
+/* SAMPLE DATA: [from,to,street,walk minutes,type(c=commercial,t=transit avenue,r=residential),lighting 1-5,help spots 0-3] */
+var E=[["a","e","s36",4,"r",3,1],["e","i","s36",9,"t",3,0],["c","f","s45",4,"r",2,0],["f","j","s45",6,"r",1,0],
+["d","g","s53",4,"r",2,0],["g","k","s53",7,"c",3,1],["b","h","s59",4,"t",3,1],["h","l","s59",8,"c",4,1],
+["a","c","a4",7,"t",3,1],["c","d","a4",6,"t",3,0],["d","b","a4",5,"t",3,1],
+["e","f","a5",7,"c",3,1],["f","g","a5",6,"c",4,1],["g","h","a5",5,"c",4,1],
+["i","j","a8",7,"c",4,2],["j","k","a8",6,"c",5,2],["k","l","a8",5,"c",5,2]
+].map(function(r){return{a:r[0],b:r[1],st:r[2],m:r[3],ty:r[4],lit:r[5],hp:r[6]}});
+var st={f:"a",t:"j",h:24,b:2.5},lang=/^zh/i.test(navigator.language||"")?"zh":"en";
+function $(s){return document.querySelector(s)}
+function act(ty,h){return ty==="c"?Math.max(1.5,5-Math.max(0,h-24)*.7):ty==="t"?Math.max(1,3.2-Math.max(0,h-23)*.35):Math.max(.3,3-(h-21)*.55)}
+function sc(e,h){return Math.round((.35*e.lit+.4*act(e.ty,h)+.25*e.hp*5/3)/5*100)}
+function route(s,t,beta,h){
+ var d={},prev={},done={};N.forEach(function(n){d[n.id]=1e9});d[s]=0;
+ for(;;){var u=null;N.forEach(function(n){if(!done[n.id]&&(u===null||d[n.id]<d[u]))u=n.id});
+  if(u===null||d[u]>=1e9||u===t)break;done[u]=1;
+  E.forEach(function(e){var v=e.a===u?e.b:e.b===u?e.a:null;if(!v)return;var c=d[u]+e.m*(1+beta*2*(1-sc(e,h)/100));if(c<d[v]){d[v]=c;prev[v]=[u,e]}})}
+ var es=[],ns=[t],c=t;while(c!==s){var p=prev[c];if(!p)return null;es.unshift(p[1]);c=p[0];ns.unshift(c)}
+ return{es:es,ns:ns}}
+function stats(r,h){var m=0,w=0,np=0,weak=null;r.es.forEach(function(e){var s=sc(e,h);m+=e.m;w+=e.m*s;if(!e.hp)np+=e.m;if(!weak||s<weak.s)weak={e:e,s:s}});return{m:m,avg:Math.round(w/m),np:np,weak:weak}}
+function fmt(x){var t=Math.round(x*60),hh=Math.floor(t/60)%24,mm=t%60,m2=(mm<10?"0":"")+mm;
+ if(lang==="en")return((hh%12)||12)+":"+m2+" "+(hh>=12?"PM":"AM");
+ return(hh>=18?"晚上":hh<6?"凌晨":hh<12?"上午":"下午")+((hh%12)||12)+":"+m2}
+function nm(n){return n[lang]}
+function stn(k){return ST[k][lang==="en"?0:1]}
+function rcard(cls,key,r,x){var w=x.weak;return'<div class="rt '+cls+'"><h3>'+S[lang][key]+'</h3><div class="big">'+x.m+" "+S[lang].min+" · "+x.avg+'/100</div><p>'+S[lang].weak+": "+stn(w.e.st)+" ("+w.s+")</p><p>"+S[lang].nohelp+": "+x.np+" "+S[lang].min+"</p></div>"}
+function draw(fast,safe){
+ var o="",h=st.h;
+ [[90,"a4"],[240,"a5"],[420,"a8"]].forEach(function(a){o+='<text x="'+a[0]+'" y="20" text-anchor="middle">'+stn(a[1])+"</text>"});
+ [[50,"s36"],[150,"s45"],[250,"s53"],[345,"s59"]].forEach(function(a){o+='<text x="8" y="'+(a[0]+4)+'">'+stn(a[1])+"</text>"});
+ E.forEach(function(e){var p=NM[e.a],q=NM[e.b];o+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="var(--street)" stroke-width="14" stroke-linecap="round"/>'});
+ E.forEach(function(e){var p=NM[e.a],q=NM[e.b];o+='<line x1="'+p.x+'" y1="'+p.y+'" x2="'+q.x+'" y2="'+q.y+'" stroke="var(--lamp)" stroke-width="6" stroke-linecap="round" opacity="'+(.15+.85*sc(e,h)/100).toFixed(2)+'"/>'});
+ function pl(r,c,w,da){if(!r)return;o+='<polyline points="'+r.ns.map(function(i){return NM[i].x+","+NM[i].y}).join(" ")+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(da?' stroke-dasharray="'+da+'"':"")+"/>"}
+ pl(safe,"var(--safe)",5);pl(fast,"var(--fast)",2.5,"2 7");
+ N.forEach(function(n){var isS=n.id==="a"||n.id==="b"||n.id==="l";
+  o+=isS?'<rect x="'+(n.x-8)+'" y="'+(n.y-8)+'" width="16" height="16" rx="3" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>':'<circle cx="'+n.x+'" cy="'+n.y+'" r="4" fill="var(--panel)" stroke="var(--mute)" stroke-width="1.5"/>';
+  if(n.sp)o+='<circle cx="'+(n.x+10)+'" cy="'+(n.y-10)+'" r="3.5" fill="var(--safe)"/>'});
+ [[st.f,lang==="en"?"Start":"起"],[st.t,lang==="en"?"End":"终"]].forEach(function(a){var n=NM[a[0]];o+='<circle cx="'+n.x+'" cy="'+n.y+'" r="13" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="'+n.x+'" y="'+(n.y-18)+'" text-anchor="middle" style="fill:var(--ink);font-weight:700">'+a[1]+"</text>"});
+ $("#map").innerHTML=o}
+function same(a,b){return a.es.length===b.es.length&&a.es.every(function(e,i){return e===b.es[i]})}
+function render(){
+ var T=S[lang];document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+ document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=T[el.getAttribute("data-i18n")]});
+ $("#lb").textContent=lang==="en"?"中文":"English";
+ ["f","t"].forEach(function(k){$("#"+k).innerHTML=N.map(function(n){return'<option value="'+n.id+'"'+(st[k]===n.id?" selected":"")+">"+nm(n)+"</option>"}).join("")});
+ $("#tv").textContent=fmt(st.h);$("#cv").textContent=st.b===0?T.fast:"×"+st.b;
+ $("#lg").innerHTML='<span>'+T.l1+'</span><span><i style="border-color:var(--safe)"></i>'+T.l2+'</span><span><i style="border-top-style:dotted;border-color:var(--fast)"></i>'+T.l3+"</span>";
+ $("#ph").innerHTML=T.ph.map(function(p){return'<div><div class="z">'+p[1]+'</div><div class="e">'+p[0]+"</div></div>"}).join("");
+ var fast=null,safe=null,res="",sp="";
+ if(st.f!==st.t){fast=route(st.f,st.t,0,st.h);safe=route(st.f,st.t,st.b,st.h)}
+ if(!fast||!safe){res="<p>"+T.pick+"</p>";sp="";$("#msg").value=""}
+ else{var xs=stats(safe,st.h),xf=stats(fast,st.h);
+  res=same(fast,safe)?"<p>"+T.same+"</p>"+rcard("safe","safe",safe,xs):rcard("safe","safe",safe,xs)+rcard("fast","fast",fast,xf);
+  safe.ns.forEach(function(id){var n=NM[id];if(n.sp)sp+='<div class="spot"><b>'+nm(n)+"</b><span>"+n.sp.split("").map(function(c){return T["s"+c]}).join(" · ")+"</span></div>"});
+  if(!sp)sp="<p>"+T.nospots+"</p>";
+  var eta=st.h+xs.m/60;
+  var mine=T.msgA(nm(NM[st.f]),nm(NM[st.t]),fmt(st.h),xs.m,fmt(eta+10/60));
+  var oth=(lang==="en"?S.zh:S.en);var L0=lang;lang=lang==="en"?"zh":"en";
+  var other=oth.msgA(nm(NM[st.f]),nm(NM[st.t]),fmt(st.h),xs.m,fmt(eta+10/60));lang=L0;
+  $("#msg").value=mine+"\n\n"+other}
+ $("#res").innerHTML=res;$("#sp").innerHTML=sp;
+ $("#cp").textContent=T.copy;draw(fast,safe)}
+$("#f").onchange=function(){st.f=this.value;render()};$("#t").onchange=function(){st.t=this.value;render()};
+$("#h").oninput=function(){st.h=+this.value;render()};$("#b").oninput=function(){st.b=+this.value;render()};
+$("#h").value=st.h;$("#b").value=st.b;
+$("#lb").onclick=function(){lang=lang==="en"?"zh":"en";render()};
+$("#cp").onclick=function(){var ta=$("#msg"),b=this,ok=function(){b.textContent=S[lang].copied};
+ try{navigator.clipboard.writeText(ta.value).then(ok,function(){ta.select();document.execCommand("copy");ok()})}catch(e){ta.select();try{document.execCommand("copy");ok()}catch(x){}}};
+S.en.h1="Walk home on the brighter street";S.zh.h1="走更亮的那条路回家";
+S.en.sub="Maps pick the fastest way. This one also weighs lighting, foot traffic and nearby help after 9 PM, in the Sunset Park pilot area.";
+S.zh.sub="普通地图只选最快的路。夜路还会看晚上9点以后的照明、人流和附近的求助点，目前只覆盖日落公园试点区域。";
+S.en.banner="Sample data. Street scores and help spots are illustrative, not real. Don’t use them for real trips yet.";
+S.zh.banner="示意数据。路段评分和求助点并非真实，暂时不要用于实际出行。";
+S.en.planH="Plan the walk";S.zh.planH="规划步行路线";S.en.toc="Contents";S.zh.toc="目录";
+S.en.buddyP="Paste it into a group chat. Nothing is sent from here, and your location is never collected.";
+S.zh.buddyP="粘贴到群聊即可。本页不会发送任何内容，也不会收集你的位置。";
+S.en.cardP="Save as PDF with Export → PDF. Only this card prints.";S.zh.cardP="用“导出 → PDF”保存，只会打印这张卡。";
+function toc(){var s=document.querySelectorAll("main section");$("#toc").innerHTML=Array.prototype.map.call(s,function(x){return'<a href="#'+x.id+'">'+x.querySelector("h2").textContent+"</a>"}).join("");mark()}
+function mark(){var y=window.scrollY+140,cur="plan",s=document.querySelectorAll("main section");s.forEach(function(x){if(x.offsetTop<=y)cur=x.id});
+ document.querySelectorAll("#toc a").forEach(function(a){a.className=a.getAttribute("href")==="#"+cur?"on":""});
+ var p=document.documentElement.scrollHeight-innerHeight;$("#pg").style.height=(p>0?Math.min(100,scrollY/p*100):0)+"%"}
+addEventListener("scroll",mark,{passive:true});
+var _r=render;render=function(){_r();toc()};
+render();
+</script>
+</body>
+</html>
