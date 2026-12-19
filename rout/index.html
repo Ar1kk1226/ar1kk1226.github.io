@@ -239,6 +239,7 @@ function draw(fast,safe){
  $("#map").innerHTML=o}
 function same(a,b){return a.es.length===b.es.length&&a.es.every(function(e,i){return e===b.es[i]})}
 function render(){
+ localStorage.setItem('site-lang', lang); 
  var T=S[lang];document.documentElement.lang=lang==="zh"?"zh-CN":"en";
  document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=T[el.getAttribute("data-i18n")]});
  $("#lb").textContent=lang==="en"?"中文":"English";
@@ -283,5 +284,31 @@ addEventListener("scroll",mark,{passive:true});
 var _r=render;render=function(){_r();toc()};
 render();
 </script>
+
+<script>
+window.addEventListener('load', function () {
+  if (localStorage.getItem('site-lang') === 'en') {
+    if (typeof lang !== 'undefined' && typeof render === 'function') {
+      lang = 'en';      // 直接设语言变量
+      render();         // 调用你页面自带的刷新函数
+    } else {
+      var btn = document.getElementById('lb');
+      if (btn) btn.click();  // 兜底：还是尝试点按钮
+    }
+  }
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var lang = localStorage.getItem('site-lang');
+  if (lang === 'en') {
+    var btn = document.getElementById('lb');  // ← 改成你实际的按钮 id
+    if (btn) btn.click();
+  }
+  // 没有记录（第一次访问）时保持默认中文，什么都不做
+});
+</script>
+
 </body>
 </html>

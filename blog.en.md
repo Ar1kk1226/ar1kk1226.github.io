@@ -13,12 +13,12 @@ Record my study & daily life.
 <div style="margin: 25px 0; border-bottom:1px solid #eee; padding-bottom:15px;">
  <h3>
    <a href="/blog/rout/" style="text-decoration:none; color:#2b6cb0;">
-   Rout
+   Night Route
    </a>
  </h3>
   <small style="color:#888;">📅 December 19, 2026</small>
  <p style="color:#555; margin-top:8px;">
-   这里写这篇内容的英文简介，120字以内，和上面文章的摘要风格保持一致。
+  Walk home on the brighter street -- Maps pick the fastest way. This one also weighs lighting, foot traffic and nearby help after 9 PM, in the Sunset Park pilot area
  </p>
 </div>
 

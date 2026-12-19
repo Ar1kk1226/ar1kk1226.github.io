@@ -12,12 +12,12 @@ lang: zh
 <div style="margin: 25px 0; border-bottom:1px solid #eee; padding-bottom:15px;">
  <h3>
    <a href="/blog/rout/" style="text-decoration:none; color:#2b6cb0;">
-   Rout
+   夜路
    </a>
  </h3>
   <small style="color:#888;">📅 2026年12月19日</small>
  <p style="color:#555; margin-top:8px;">
-   这里写这篇内容的中文简介。
+  走更亮的那条路回家, 普通地图只选最快的路, 夜路还会看晚上9点以后的照明、人流和附近的求助点，目前只覆盖日落公园试点区域
  </p>
 </div>
 
